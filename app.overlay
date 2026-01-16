@@ -1,0 +1,31 @@
+/*
+ * Devicetree overlay for the apollo5_band_s8 project,
+ * based on the provided working configuration.
+ */
+
+/* 1. SDHC Controller Configuration */
+&sdio0 {
+	pinctrl-0 = <&sdio0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	/* MMC disk sub-node */
+	mmc {
+		compatible = "zephyr,mmc-disk";
+		disk-name = "SD2";
+		status = "okay";
+	};
+};
+
+/* 2. FAT File System Automount Configuration */
+/ {
+    fstab {
+        compatible = "zephyr,fstab";
+        fatfs_sd: fatfs_sd {
+            compatible = "zephyr,fstab,fatfs";
+            automount;
+            mount-point = "/SD2:";
+            disk-access;
+        };
+    };
+};

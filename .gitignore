@@ -1,0 +1,36 @@
+# Build directory
+build/
+
+# Files created by the build system
+*.o
+*.a
+*.d
+*.cmd
+*.log
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+
+# Temporary files
+*.swp
+*.swo
+*~
+*.bak
+
+# Kconfig local settings
+.config
+.config.old
+Kconfig.user
+
+# Editor-specific files
+.vscode/
+.idea/
+.project
+.cproject
+.settings/
+*.launch
+
+# Cache files
+.cache/
