@@ -11,6 +11,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/storage/disk_access.h>
+#include <zephyr/dfu/mcuboot.h> // New include for MCUBoot DFU APIs
+#include <zephyr/sys/reboot.h>  // New include for system reboot API
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
@@ -75,7 +77,27 @@ int main(void)
     }
 
     LOG_INF("File %s created successfully, size=%d", file_path, stat.size);
-    LOG_INF("FATFS fstab test successful!");
+    LOG_INF("FATFS fstab test successful!@");
 
+#if 0
+    LOG_INF("This is ota test , version 2!");
+    while (1) {
+        k_sleep(K_SECONDS(1));
+        LOG_INF("This is ota test , version 2!...");
+    }
+#else
+     
+    k_sleep(K_SECONDS(1));
+    int err;
+    LOG_INF("Application V1.0.0 is running. Requesting upgrade...");
+    err = boot_request_upgrade(BOOT_UPGRADE_PERMANENT);
+    if (err) {
+        LOG_ERR("Failed to request upgrade: %d", err);
+    } else {
+        LOG_INF("Upgrade requested, rebooting to perform swap.");
+        sys_reboot(SYS_REBOOT_COLD);
+    }
+    
+#endif
     return 0;
 }

@@ -34,3 +34,4 @@ Kconfig.user
 
 # Cache files
 .cache/
+.clangd
